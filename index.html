@@ -7,7 +7,7 @@
 #btn{width:200px;height:200px;border-radius:50%;border:14px solid #c9c9c9;outline:4px solid #777;background:radial-gradient(circle at 35% 30%,#ff6b5e,#c1271d 55%,#7d0f0a);color:#fff;font-weight:900;font-size:30px;line-height:1.05;cursor:pointer;box-shadow:0 10px 30px #000,inset 0 6px 14px #ffffff88,inset 0 -10px 18px #0008;text-shadow:0 2px 3px #0009}
 #btn:active{transform:scale(.96)}
 #stage{display:none;position:fixed;inset:0;background:#000}
-iframe{width:100%;height:100%;border:0;pointer-events:none}
+video{width:100%;height:100%;object-fit:contain;background:#000}
 .overlay{position:fixed;color:#fff;font-weight:700;text-shadow:0 2px 6px #000;z-index:2}
 #title{top:18px;left:0;right:0;text-align:center;font-size:30px}
 #count{top:18px;right:20px;font-size:20px}
@@ -24,15 +24,15 @@ iframe{width:100%;height:100%;border:0;pointer-events:none}
 <script>
 let clicks=+localStorage.getItem('narr-clicks')||0, stage=0;
 const $=id=>document.getElementById(id);
-function play(id){$('player').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`}
+function play(file){$('player').innerHTML=`<video autoplay loop playsinline src="https://narr.liveblog365.com/${file}"></video>`}
 $('btn').onclick=()=>{
  clicks++; localStorage.setItem('narr-clicks',clicks);
  $('count').textContent='Button clicks: '+clicks;
  $('wrap').style.display='none'; $('stage').style.display='block'; stage=1;
- play('dQw4w9WgXcQ');
+ play('rick.mp4');
 };
 $('credit').onclick=()=>{
- if(stage===1){stage=2;$('title').textContent='You never learn, do you? Get wreckrolled';$('credit').textContent='(actual link)';play('dQw4w9WgXcQ');}
+ if(stage===1){stage=2;$('title').textContent='You never learn, do you? Get wreckrolled';$('credit').textContent='(actual link)';play('rick1.mp4');}
  else window.open('https://github.com/spriteglow/not-a-rickroll','_blank');
 };
 </script></body></html>
