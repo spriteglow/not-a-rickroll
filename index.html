@@ -19,12 +19,12 @@ video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;backgro
 <div class="overlay" id="title">Lmao get rickrolled</div>
 <div class="overlay" id="count"></div>
 <button class="overlay" id="credit">(Open-source by spriteglow)</button>
-<video id="vid" loop playsinline preload="auto" src="https://cdn.jsdelivr.net/gh/yousif51811/NARR@main/src/rick.mp4"></video>
+<video id="vid" loop playsinline preload="auto" src="https://cdn.statically.io/gh/yousif51811/NARR/main/src/rick.mp4"></video>
 </div>
 <script>
 let clicks=+localStorage.getItem('narr-clicks')||0, stage=0;
 const $=id=>document.getElementById(id);
-function play(file){const v=$('vid'); if(!v.src.endsWith(file)){v.src='https://cdn.jsdelivr.net/gh/yousif51811/NARR@main/src/'+file;} v.play().catch(()=>{v.muted=true;v.play();});}
+function play(file){const v=$('vid'); if(!v.src.endsWith(file)){v.src='https://cdn.statically.io/gh/yousif51811/NARR/main/src/'+file;} v.play().catch(()=>{v.muted=true;v.play();});}
 $('btn').onclick=()=>{
  clicks++; localStorage.setItem('narr-clicks',clicks);
  $('count').textContent='Button clicks: '+clicks;
